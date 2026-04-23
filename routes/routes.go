@@ -7,7 +7,6 @@ import (
 
 func RegisterRoutes(router *gin.Engine) {
 	router.GET("/books", controllers.GetBooks)
-	router.GET("/books/:id", controllers.GetBook)
 
 	router.POST("/books", controllers.CreateBook)
 

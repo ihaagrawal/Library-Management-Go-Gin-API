@@ -6,11 +6,11 @@ import (
 	"api-gin/repository"
 )
 
-func GetBooks() []models.Book {
-	return repository.GetAllBooks()
+func FilterBooks(author, title string, minQty int) []models.Book {
+	return repository.FilterBooks(author, title, minQty)
 }
 
-func GetBook(id string) (*models.Book, error) {
+func GetBookById(id string) (*models.Book, error) {
 	return repository.GetBookByID(id)
 }
 
@@ -42,15 +42,6 @@ func CheckinBook(id string) (*models.Book, error) {
 	return book, nil
 }
 
-func DeleteBook(id string) (*models.Book, error){
-	deletedBook, err := repository.DeleteBookByID(id)
-	if err != nil {
-		return nil, err
-	}
-
-	return deletedBook, nil
-}
-
 func UpdateBook(book models.Book) (*models.Book, error){
 	updatedBook, err := repository.UpdateBookByID(book)
 	if err != nil {
@@ -58,4 +49,13 @@ func UpdateBook(book models.Book) (*models.Book, error){
 	}
 
 	return updatedBook, nil
+}
+
+func DeleteBook(id string) (*models.Book, error){
+	deletedBook, err := repository.DeleteBookByID(id)
+	if err != nil {
+		return nil, err
+	}
+
+	return deletedBook, nil
 }
